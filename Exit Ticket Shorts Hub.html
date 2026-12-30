@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M090 Spring 2027 — Exit Ticket Shorts Hub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #0f172a; color: #f8fafc;
+      min-height: 100vh; padding: 26px 20px 44px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .hero {
+      background: #1e293b; border: 1px solid #334155; border-radius: 14px;
+      padding: 22px 26px; display: flex; flex-direction: column; gap: 13px;
+    }
+    h1 { font-size: 1.55rem; font-weight: 800; }
+    .sub { color: #94a3b8; font-size: 0.94rem; }
+    .picker-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    select {
+      background: #0f172a; color: #f8fafc; border: 1px solid #475569;
+      border-radius: 8px; padding: 9px 13px; font-size: 0.92rem; cursor: pointer;
+    }
+    #probSelect { flex: 1; min-width: 280px; }
+    .open-btn {
+      background: #2563eb; color: #ffffff; border: none; border-radius: 8px;
+      padding: 9px 18px; font-size: 0.92rem; font-weight: 700; text-decoration: none;
+    }
+    .open-btn:hover { background: #1d4ed8; }
+    .open-btn.mp4 { background: #0f766e; }
+    .open-btn.mp4:hover { background: #115e59; }
+    details {
+      background: #1e293b; border: 1px solid #334155; border-radius: 12px; overflow: hidden;
+    }
+    summary {
+      padding: 13px 18px; font-size: 1.04rem; font-weight: 700; cursor: pointer;
+      list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    summary:hover { background: #263549; }
+    .short-list { display: flex; flex-direction: column; border-top: 1px solid #334155; }
+    .short-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 10px 18px; color: #e2e8f0;
+      border-bottom: 1px solid rgba(51,65,85,0.55); font-size: 0.92rem;
+    }
+    .short-row:last-child { border-bottom: none; }
+    .short-row:hover { background: #172554; color: #ffffff; }
+    .short-title-link { color: inherit; text-decoration: none; flex: 1; }
+    .short-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .pill {
+      font-size: 0.78rem; font-weight: 700; color: #93c5fd;
+      background: rgba(37,99,235,0.2); padding: 4px 11px; border-radius: 999px;
+      white-space: nowrap; text-decoration: none;
+    }
+    .pill:hover { background: rgba(37,99,235,0.4); color: #ffffff; }
+    .pill.mp4 { color: #5eead4; background: rgba(15,118,110,0.28); }
+    .pill.mp4:hover { background: rgba(15,118,110,0.55); color: #ffffff; }
+    .local-only { display: none; }
+    body.is-local .local-only { display: inline-flex; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>M090 Spring 2027 &mdash; Exit Ticket Solution Shorts</h1>
+      <p class="sub">46 bite-sized step-by-step Shorts (1 Short per problem) aligned with Solutions of Exit Tickets (1.0&ndash;3.7)</p>
+      <div class="picker-row">
+        <select id="ticketSelect" aria-label="Select Exit Ticket"></select>
+        <select id="probSelect" aria-label="Select Problem Short"></select>
+        <a id="launchLink" class="open-btn" href="#">&#9654; Open Short</a>
+        <a id="mp4Link" class="open-btn mp4 local-only" href="#">&#127916; MP4 Video</a>
+      </div>
+    </div>
+    <div id="accordions" style="display:flex;flex-direction:column;gap:11px;"></div>
+  </div>
+  <script>
+    if (window.location.protocol === "file:") document.body.classList.add("is-local");
+    const CATALOG = [["Exit Ticket 1.0 - 1.2.1", [["Exit Ticket 1.0–1.2.1 · Problem 1", "Evaluate Fraction Expression (TI-30XS & By Hand)", "Shorts/Exit Ticket 1.0-1.2.1 - Problem 1.html"], ["Exit Ticket 1.0–1.2.1 · Problem 2", "Evaluate Radical Expression with Substitution", "Shorts/Exit Ticket 1.0-1.2.1 - Problem 2.html"], ["Exit Ticket 1.0–1.2.1 · Problem 3", "Translate English Statement to Algebra", "Shorts/Exit Ticket 1.0-1.2.1 - Problem 3.html"], ["Exit Ticket 1.0–1.2.1 · Problem 4", "Simplify Monomial with Zero & Quotient Rules", "Shorts/Exit Ticket 1.0-1.2.1 - Problem 4.html"]]], ["Exit Ticket 1.2.2 - 1.4", [["Exit Ticket 1.2.2–1.4 · Problem 1", "Multiply Monomials with Negative Exponents", "Shorts/Exit Ticket 1.2.2-1.4 - Problem 1.html"], ["Exit Ticket 1.2.2–1.4 · Problem 2", "Simplify Rational Monomial (Prime Factorization)", "Shorts/Exit Ticket 1.2.2-1.4 - Problem 2.html"], ["Exit Ticket 1.2.2–1.4 · Problem 3", "Add Polynomials", "Shorts/Exit Ticket 1.2.2-1.4 - Problem 3.html"], ["Exit Ticket 1.2.2–1.4 · Problem 4", "Distribute & Subtract Polynomials", "Shorts/Exit Ticket 1.2.2-1.4 - Problem 4.html"], ["Exit Ticket 1.2.2–1.4 · Problem 5", "Multiply Two Binomials", "Shorts/Exit Ticket 1.2.2-1.4 - Problem 5.html"], ["Exit Ticket 1.2.2–1.4 · Problem 6", "Square a Binomial", "Shorts/Exit Ticket 1.2.2-1.4 - Problem 6.html"]]], ["Exit Ticket 1.5 - 1.6", [["Exit Ticket 1.5–1.6 · Problem 1", "Add Rational Expressions Using the LCD", "Shorts/Exit Ticket 1.5-1.6 - Problem 1.html"], ["Exit Ticket 1.5–1.6 · Problem 2", "Subtract Rational Expressions Using the LCD", "Shorts/Exit Ticket 1.5-1.6 - Problem 2.html"], ["Exit Ticket 1.5–1.6 · Problem 3", "Solve Multi-Step Linear Equation", "Shorts/Exit Ticket 1.5-1.6 - Problem 3.html"], ["Exit Ticket 1.5–1.6 · Problem 4", "Combine Like Terms & Solve Equation", "Shorts/Exit Ticket 1.5-1.6 - Problem 4.html"]]], ["Exit Ticket 1.7 - 1.9", [["Exit Ticket 1.7–1.9 · Problem 1", "Solve by Clearing Fractions Using the LCD", "Shorts/Exit Ticket 1.7-1.9 - Problem 1.html"], ["Exit Ticket 1.7–1.9 · Problem 2", "Solve Formula A = p + prt for r", "Shorts/Exit Ticket 1.7-1.9 - Problem 2.html"], ["Exit Ticket 1.7–1.9 · Problem 3", "Solve Formula V = (y + 5)/7 for y", "Shorts/Exit Ticket 1.7-1.9 - Problem 3.html"], ["Exit Ticket 1.7–1.9 · Problem 4", "Write Inequality in Interval Notation", "Shorts/Exit Ticket 1.7-1.9 - Problem 4.html"], ["Exit Ticket 1.7–1.9 · Problem 5", "Solve Linear Inequality & Flip Sign", "Shorts/Exit Ticket 1.7-1.9 - Problem 5.html"]]], ["Exit Ticket 2.0 - 2.2", [["Exit Ticket 2.0–2.2 · Problem 1", "Identify Ordered Pairs on a Graph", "Shorts/Exit Ticket 2.0-2.2 - Problem 1.html"], ["Exit Ticket 2.0–2.2 · Problem 2", "Graph y = -2x + 3 Using a Table", "Shorts/Exit Ticket 2.0-2.2 - Problem 2.html"], ["Exit Ticket 2.0–2.2 · Problem 3", "Find the x-Intercept of 3x - 4y = 24", "Shorts/Exit Ticket 2.0-2.2 - Problem 3.html"], ["Exit Ticket 2.0–2.2 · Problem 4", "Slope-Intercept Form, Slope & y-Intercept", "Shorts/Exit Ticket 2.0-2.2 - Problem 4.html"], ["Exit Ticket 2.0–2.2 · Problem 5", "Calculate Slope Through Two Points", "Shorts/Exit Ticket 2.0-2.2 - Problem 5.html"]]], ["Exit Ticket 2.3 - 2.5", [["Exit Ticket 2.3–2.5 · Problem 1", "Equation of a Line (Slope & y-Intercept)", "Shorts/Exit Ticket 2.3-2.5 - Problem 1.html"], ["Exit Ticket 2.3–2.5 · Problem 2", "Equation of a Line Through Two Points", "Shorts/Exit Ticket 2.3-2.5 - Problem 2.html"], ["Exit Ticket 2.3–2.5 · Problem 3", "Is the Relation a Function?", "Shorts/Exit Ticket 2.3-2.5 - Problem 3.html"], ["Exit Ticket 2.3–2.5 · Problem 4", "Vertical Line Test on a Graph", "Shorts/Exit Ticket 2.3-2.5 - Problem 4.html"], ["Exit Ticket 2.3–2.5 · Problem 5", "Evaluate & Solve g(x) = -2x + 5 (Parts A–C)", "Shorts/Exit Ticket 2.3-2.5 - Problem 5.html"], ["Exit Ticket 2.3–2.5 · Problem 6", "Read Function Values & Slope from Graph", "Shorts/Exit Ticket 2.3-2.5 - Problem 6.html"]]], ["Exit Ticket 2.6 - 2.7", [["Exit Ticket 2.6–2.7 · Problem 1", "Parallel Linear Function Through (16, -9)", "Shorts/Exit Ticket 2.6-2.7 - Problem 1.html"], ["Exit Ticket 2.6–2.7 · Problem 2", "Restricted Linear Graph Analysis h(x)", "Shorts/Exit Ticket 2.6-2.7 - Problem 2.html"], ["Exit Ticket 2.6–2.7 · Problem 3", "Wedding Venue Linear Application", "Shorts/Exit Ticket 2.6-2.7 - Problem 3.html"], ["Exit Ticket 2.6–2.7 · Problem 4", "Bozeman Cookie Delivery Application", "Shorts/Exit Ticket 2.6-2.7 - Problem 4.html"]]], ["Exit Ticket 3.0 - 3.3", [["Exit Ticket 3.0–3.3 · Problem 1", "Evaluate Quadratic Function g(-3) & g(x - 4)", "Shorts/Exit Ticket 3.0-3.3 - Problem 1.html"], ["Exit Ticket 3.0–3.3 · Problem 2", "Vertex & x-Intercepts of f(x) = 3x² - 12x", "Shorts/Exit Ticket 3.0-3.3 - Problem 2.html"], ["Exit Ticket 3.0–3.3 · Problem 3", "Vertex & x-Intercepts of f(x) = 3x² - 12", "Shorts/Exit Ticket 3.0-3.3 - Problem 3.html"], ["Exit Ticket 3.0–3.3 · Problem 4", "Intercepts & Vertex from Vertex Form", "Shorts/Exit Ticket 3.0-3.3 - Problem 4.html"], ["Exit Ticket 3.0–3.3 · Problem 5", "Read Key Features from Parabola Graph", "Shorts/Exit Ticket 3.0-3.3 - Problem 5.html"]]], ["Exit Ticket 3.4 - 3.5", [["Exit Ticket 3.4–3.5 · Problem 1", "Factor Trinomials or Identify as Prime", "Shorts/Exit Ticket 3.4-3.5 - Problem 1.html"], ["Exit Ticket 3.4–3.5 · Problem 2", "Solve Quadratic Equation by Factoring", "Shorts/Exit Ticket 3.4-3.5 - Problem 2.html"], ["Exit Ticket 3.4–3.5 · Problem 3", "Solve Using the Quadratic Formula", "Shorts/Exit Ticket 3.4-3.5 - Problem 3.html"], ["Exit Ticket 3.4–3.5 · Problem 4", "Intercepts & Vertex of g(x) = x² - 12x + 35", "Shorts/Exit Ticket 3.4-3.5 - Problem 4.html"]]], ["Exit Ticket 3.6 - 3.7", [["Exit Ticket 3.6–3.7 · Problem 1", "Find x-Intercepts Using GCF & Square Root Property", "Shorts/Exit Ticket 3.6-3.7 - Problem 1.html"], ["Exit Ticket 3.6–3.7 · Problem 2", "Solve p(x) = 11 for a Quadratic Function", "Shorts/Exit Ticket 3.6-3.7 - Problem 2.html"], ["Exit Ticket 3.6–3.7 · Problem 3", "Vertex, Intercepts & Graph of h(x) = x² - 4x + 3", "Shorts/Exit Ticket 3.6-3.7 - Problem 3.html"]]]];
+    const tSel = document.getElementById("ticketSelect");
+    const pSel = document.getElementById("probSelect");
+    const launch = document.getElementById("launchLink");
+    const mp4Launch = document.getElementById("mp4Link");
+    const acc = document.getElementById("accordions");
+    const toMp4 = (p) => p.replace(/^Shorts\//, "MP4/").replace(/\.html$/, ".mp4");
+
+    CATALOG.forEach(([tName, items], idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = tName + " (" + items.length + " shorts)";
+      tSel.appendChild(opt);
+
+      const det = document.createElement("details");
+      if (idx === 0) det.open = true;
+      det.innerHTML = "<summary><span>" + tName + "</span><span class='pill'>" + items.length + " Shorts &#9662;</span></summary>" +
+        "<div class='short-list'>" +
+        items.map(([b, h, p]) =>
+          "<div class='short-row'>" +
+          "<a class='short-title-link' href='" + encodeURI(p) + "'><b>" + b + "</b> &mdash; " + h + "</a>" +
+          "<div class='short-actions'>" +
+          "<a class='pill' href='" + encodeURI(p) + "'>&#9654; Short</a>" +
+          "<a class='pill mp4 local-only' href='" + encodeURI(toMp4(p)) + "'>&#127916; MP4</a>" +
+          "</div></div>"
+        ).join("") +
+        "</div>";
+      acc.appendChild(det);
+    });
+
+    function updateLaunchLinks() {
+      const p = pSel.value;
+      launch.href = encodeURI(p);
+      mp4Launch.href = encodeURI(toMp4(p));
+    }
+    function populateProbs(tIdx) {
+      pSel.innerHTML = "";
+      CATALOG[tIdx][1].forEach(([b, h, p]) => {
+        const opt = document.createElement("option");
+        opt.value = p;
+        opt.textContent = b + " — " + h;
+        pSel.appendChild(opt);
+      });
+      updateLaunchLinks();
+    }
+    tSel.addEventListener("change", () => populateProbs(Number(tSel.value)));
+    pSel.addEventListener("change", updateLaunchLinks);
+    populateProbs(0);
+  </script>
+</body>
+</html>
