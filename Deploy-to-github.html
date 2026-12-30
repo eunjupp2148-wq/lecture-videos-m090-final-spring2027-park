@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deploy M090 Spring 2027 Videos to GitHub Pages</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 32px 20px 56px;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .hero {
+      background: linear-gradient(135deg, #1e293b, #172554);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 26px 28px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .pill {
+      display: inline-block; width: fit-content;
+      background: rgba(16, 185, 129, 0.2); color: #6ee7b7;
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      border-radius: 999px; padding: 3px 12px;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    h1 { font-size: 1.7rem; font-weight: 900; }
+    .sub { color: #cbd5e1; font-size: 0.96rem; }
+    .stats {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px;
+    }
+    .stat {
+      background: rgba(15, 23, 42, 0.65); border: 1px solid #334155;
+      border-radius: 10px; padding: 7px 14px; font-size: 0.85rem; color: #e2e8f0;
+    }
+    .stat b { color: #60a5fa; }
+    .step {
+      background: #1e293b; border: 1px solid #334155;
+      border-radius: 14px; padding: 22px 24px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .step-head { display: flex; align-items: center; gap: 12px; }
+    .num {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: #2563eb; color: #fff; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    h2 { font-size: 1.15rem; font-weight: 800; color: #ffffff; }
+    p, li { color: #cbd5e1; font-size: 0.94rem; }
+    ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .code-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #0f172a; border: 1px solid #334155;
+      border-radius: 10px; padding: 10px 14px;
+      font-family: "Consolas", "Courier New", monospace; font-size: 0.88rem; color: #93c5fd;
+      word-break: break-all;
+    }
+    .btn {
+      background: #2563eb; color: #ffffff; border: none; border-radius: 8px;
+      padding: 8px 15px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn.teal { background: #0f766e; }
+    .btn.teal:hover { background: #115e59; }
+    .btn.ghost { background: #0f172a; border: 1px solid #475569; color: #e2e8f0; }
+    .btn.ghost:hover { border-color: #60a5fa; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .url-builder {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    }
+    input[type="text"] {
+      background: #0f172a; color: #f8fafc; border: 1px solid #475569;
+      border-radius: 8px; padding: 8px 12px; font-size: 0.9rem; min-width: 210px;
+    }
+    .note {
+      background: rgba(217, 119, 6, 0.14); border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 10px; padding: 12px 16px; color: #fde68a; font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="pill">Ready to Deploy &middot; Option B (HTML5 Site)</span>
+      <h1>Deploy M090 Spring 2027 Video Library to GitHub Pages</h1>
+      <p class="sub">
+        All <strong>91 verified HTML5 files (5.04 MB, 0 broken links)</strong> are staged in one clean folder so you can publish your entire course video website to GitHub Pages in ~2 minutes with no command line required.
+      </p>
+      <div class="stats">
+        <div class="stat"><b>1</b> Root Portal (<code>index.html</code>)</div>
+        <div class="stat"><b>29</b> Lecture Videos + Hub</div>
+        <div class="stat"><b>46</b> Exit Ticket Shorts + Hub</div>
+        <div class="stat"><b>6</b> Exam Review Videos + Hub</div>
+        <div class="stat"><b>4</b> Error Analysis Videos + Hub</div>
+      </div>
+      <div class="actions" style="margin-top:6px;">
+        <a class="btn teal" href="GitHub_Pages_Site/index.html" target="_blank">&#9654; Preview Staged Course Portal</a>
+        <a class="btn" href="https://github.com/new" target="_blank" rel="noopener">Open GitHub New Repository &rarr;</a>
+      </div>
+    </header>
+
+    <section class="step">
+      <div class="step-head"><span class="num">1</span><h2>Create a Public Repository on GitHub</h2></div>
+      <ul>
+        <li>Go to <a href="https://github.com/new" target="_blank" rel="noopener" style="color:#60a5fa;">https://github.com/new</a> and sign in to your GitHub account.</li>
+        <li>Enter a repository name such as <strong>montana-m090-spring2027-park</strong>.</li>
+        <li>Select <strong>Public</strong> (required for free GitHub Pages) and leave README / .gitignore unchecked.</li>
+        <li>Click <strong>Create repository</strong>.</li>
+      </ul>
+      <div class="code-row">
+        <span>montana-m090-spring2027-park</span>
+        <button class="btn ghost" type="button" onclick="copyText('montana-m090-spring2027-park', this)">Copy Name</button>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-head"><span class="num">2</span><h2>Upload the Staged <code>GitHub_Pages_Site</code> Folder</h2></div>
+      <ul>
+        <li>On your new repository's setup page, click the link <strong>uploading an existing file</strong>.</li>
+        <li>Open File Explorer to the clean staging folder below:</li>
+      </ul>
+      <div class="code-row">
+        <span>c:\montana-m090-final-spring2027-park\GitHub_Pages_Site</span>
+        <button class="btn ghost" type="button" onclick="copyText('c:\\montana-m090-final-spring2027-park\\GitHub_Pages_Site', this)">Copy Path</button>
+      </div>
+      <ul>
+        <li>Press <strong>Ctrl + A</strong> inside <code>GitHub_Pages_Site</code> to select all 6 items (<code>index.html</code>, <code>.nojekyll</code>, and the 4 video folders — <strong>91 files total</strong>, safely under GitHub's 100-file web upload limit).</li>
+        <li>Drag all 6 selected items onto the GitHub upload box, wait for all 91 files to finish uploading, and click <strong>Commit changes</strong>.</li>
+      </ul>
+      <div class="note">
+        <strong>Important:</strong> Drag the <em>contents inside</em> <code>GitHub_Pages_Site</code> (so <code>index.html</code> is at the top root of your repo), not the outer <code>GitHub_Pages_Site</code> folder itself.
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-head"><span class="num">3</span><h2>Turn On GitHub Pages</h2></div>
+      <ul>
+        <li>In your GitHub repository, click <strong>Settings</strong> (top tab) &rarr; <strong>Pages</strong> (left sidebar).</li>
+        <li>Under <strong>Build and deployment</strong>, set Source to <strong>Deploy from a branch</strong>.</li>
+        <li>Select Branch <strong>main</strong> and folder <strong>/ (root)</strong>, then click <strong>Save</strong>.</li>
+        <li>Wait ~1&ndash;2 minutes and refresh the Pages settings screen to see your live link!</li>
+      </ul>
+    </section>
+
+    <section class="step">
+      <div class="step-head"><span class="num">4</span><h2>Generate Your Live Student Course Link</h2></div>
+      <p>Type your GitHub username and repository name to preview the exact URL you can share in D2L Brightspace or your syllabus:</p>
+      <div class="url-builder">
+        <input id="ghUser" type="text" placeholder="GitHub username (e.g. profpark)" oninput="updateUrl()" />
+        <input id="ghRepo" type="text" value="montana-m090-spring2027-park" oninput="updateUrl()" />
+      </div>
+      <div class="code-row">
+        <span id="liveUrl">https://&lt;your-username&gt;.github.io/montana-m090-spring2027-park/</span>
+        <button class="btn" type="button" onclick="copyText(document.getElementById('liveUrl').textContent, this)">Copy Live URL</button>
+      </div>
+    </section>
+  </div>
+  <script>
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    }
+    function updateUrl() {
+      const u = (document.getElementById("ghUser").value || "<your-username>").trim();
+      const r = (document.getElementById("ghRepo").value || "montana-m090-spring2027-park").trim();
+      document.getElementById("liveUrl").textContent = "https://" + u + ".github.io/" + r + "/";
+    }
+  </script>
+</body>
+</html>
